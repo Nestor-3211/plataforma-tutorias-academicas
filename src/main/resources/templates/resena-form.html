@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificar sesión - Plataforma de Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <style>
+        .estrellas { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .25rem; }
+        .estrellas input { position: absolute; opacity: 0; }
+        .estrellas label { font-size: 2rem; color: #cbd5e1; cursor: pointer; }
+        .estrellas input:checked ~ label,
+        .estrellas label:hover, .estrellas label:hover ~ label { color: #f59e0b; }
+        .estrellas input:focus-visible + label { outline: 2px solid #065a82; border-radius: 4px; }
+        textarea { width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main>
+    <div class="card">
+        <h1>Calificar sesión</h1>
+        <p class="texto-muted">
+            Curso: <strong th:text="${reserva.perfilTutor.curso.nombre}">Curso</strong> ·
+            Tutor: <strong th:text="${reserva.perfilTutor.usuario.nombre}">Tutor</strong>
+        </p>
+
+        <p th:if="${error}" th:text="${error}" style="color:#b91c1c;" role="alert"></p>
+
+        <form th:action="@{/resena}" method="post">
+            <input type="hidden" name="idReserva" th:value="${reserva.idReserva}">
+
+            <fieldset style="border:0; padding:0; margin:0 0 1rem 0;">
+                <legend>Tu calificación (1 a 5)</legend>
+                <div class="estrellas">
+                    <input type="radio" id="e5" name="calificacion" value="5" required><label for="e5" title="5 estrellas">★</label>
+                    <input type="radio" id="e4" name="calificacion" value="4"><label for="e4" title="4 estrellas">★</label>
+                    <input type="radio" id="e3" name="calificacion" value="3"><label for="e3" title="3 estrellas">★</label>
+                    <input type="radio" id="e2" name="calificacion" value="2"><label for="e2" title="2 estrellas">★</label>
+                    <input type="radio" id="e1" name="calificacion" value="1"><label for="e1" title="1 estrella">★</label>
+                </div>
+            </fieldset>
+
+            <label for="comentario">Comentario (opcional)</label>
+            <textarea id="comentario" name="comentario" rows="4" maxlength="500"
+                      placeholder="¿Cómo fue la tutoría? (máximo 500 caracteres)"></textarea>
+
+            <p>
+                <button type="submit" class="btn">Enviar reseña</button>
+                <a th:href="@{/mis-reservas}">Cancelar</a>
+            </p>
+        </form>
+    </div>
+</main>
+</body>
+</html>

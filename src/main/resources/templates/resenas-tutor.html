@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reseñas del tutor - Plataforma de Tutorías</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <style>
+        .estrella { color: #f59e0b; }
+        .resena { border-top: 1px solid #e5e7eb; padding: .75rem 0; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main>
+    <div class="card">
+        <h1 th:text="${perfil.usuario.nombre}">Tutor</h1>
+        <p class="texto-muted" th:text="${perfil.curso.nombre}">Curso</p>
+        <p>
+            <span class="estrella">★</span>
+            <strong th:text="${perfil.calificacionProm}">0.00</strong>
+            <span class="texto-muted" th:text="'· ' + ${#lists.size(resenas)} + ' reseña(s)'"></span>
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Reseñas</h2>
+        <p class="texto-muted" th:if="${#lists.isEmpty(resenas)}">Este tutor aún no tiene reseñas.</p>
+
+        <div class="resena" th:each="r : ${resenas}">
+            <div>
+                <span class="estrella" th:text="${'★'.repeat(r.calificacion)} + ${'☆'.repeat(5 - r.calificacion)}">★★★★★</span>
+                <small class="texto-muted" th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy')}">01/01/2026</small>
+            </div>
+            <p th:if="${r.comentario != null}" th:text="${r.comentario}">Comentario</p>
+            <p class="texto-muted" th:if="${r.comentario == null}">Sin comentario.</p>
+        </div>
+        <p><a th:href="@{/mis-reservas}">&larr; Volver a mis reservas</a></p>
+    </div>
+</main>
+</body>
+</html>

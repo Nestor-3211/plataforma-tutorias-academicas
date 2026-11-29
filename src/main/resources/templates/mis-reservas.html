@@ -31,6 +31,8 @@
                 </td>
                 <td class="acciones-fila">
                     <a th:if="${r.estado.name() == 'COMPLETADA'}" class="btn" th:href="@{/pagar/{id}(id=${r.idReserva})}">Pagar sesion</a>
+                    <a th:if="${r.estado.name() == 'COMPLETADA'}" class="btn" th:href="@{/resena/nueva(idReserva=${r.idReserva})}">Calificar</a>
+                    <a th:href="@{/resenas/tutor/{id}(id=${r.perfilTutor.idPerfil})}">Ver reseñas</a>
                 </td>
             </tr>
             </tbody>
