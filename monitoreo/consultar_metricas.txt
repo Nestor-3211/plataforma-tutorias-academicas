@@ -1,0 +1,10 @@
+CONSULTAS DE RENDIMIENTO (con la aplicacion en ejecucion). Abre en el navegador:
+
+Salud:                http://localhost:8080/actuator/health
+Lista de metricas:    http://localhost:8080/actuator/metrics
+Memoria JVM usada:    http://localhost:8080/actuator/metrics/jvm.memory.used
+Uso de CPU:           http://localhost:8080/actuator/metrics/process.cpu.usage
+Peticiones HTTP:      http://localhost:8080/actuator/metrics/http.server.requests
+Hilos activos:        http://localhost:8080/actuator/metrics/jvm.threads.live
+Tiempo encendida:     http://localhost:8080/actuator/metrics/process.uptime
+Conexiones a BD:      http://localhost:8080/actuator/metrics/hikaricp.connections.active
