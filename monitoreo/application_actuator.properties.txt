@@ -1,0 +1,15 @@
+# Agrega estas lineas a src/main/resources/application.properties
+
+# --- Monitoreo con Spring Boot Actuator ---
+# Solo se exponen los endpoints necesarios (principio de minimo privilegio)
+management.endpoints.web.exposure.include=health,info,metrics
+management.endpoint.health.show-details=always
+management.endpoint.health.probes.enabled=true
+management.info.env.enabled=true
+info.app.nombre=Plataforma de Tutorias Academicas
+info.app.version=1.0
+info.app.autor=Nestor Gustavo Choque Martel
+
+# --- Nivel de logs (los niveles los usa Logback) ---
+logging.level.root=INFO
+logging.level.pe.utp.tutorias=INFO

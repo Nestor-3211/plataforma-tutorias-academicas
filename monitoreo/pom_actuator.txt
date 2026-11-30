@@ -1,0 +1,8 @@
+Agrega esta dependencia en pom.xml, dentro de <dependencies> (la version la gestiona Spring Boot 3.3.4):
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+
+Luego en IntelliJ: clic derecho en pom.xml -> Maven -> Reload project.
